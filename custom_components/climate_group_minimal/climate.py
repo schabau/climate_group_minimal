@@ -271,12 +271,16 @@ class ClimateGroup(GroupEntity, ClimateEntity):
             current_hvac_actions = list(find_state_attributes(states, ATTR_HVAC_ACTION))
             if current_hvac_actions:
                 active_hvac_actions = [
-                    action for action in current_hvac_actions if action != HVACAction.OFF
+                    action
+                    for action in current_hvac_actions
+                    if action not in (HVACAction.OFF, HVACAction.IDLE)
                 ]
                 if active_hvac_actions:
                     self._attr_hvac_action = max(
                         active_hvac_actions, key=active_hvac_actions.count
                     )
+                elif HVACAction.IDLE in current_hvac_actions:
+                    self._attr_hvac_action = HVACAction.IDLE
                 elif all(action == HVACAction.OFF for action in current_hvac_actions):
                     self._attr_hvac_action = HVACAction.OFF
             else:
