@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 12/2026
+
+*   'Idle' or 'off' are now recognized as HVAC actions for group members.
+
 ## 0.2.0 - 11/2026
 
 *   Replaced deprecated attributes for compatibility with future Home Assistant releases (2027.11+).
